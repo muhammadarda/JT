@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1026">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jurnal XAUUSD">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Jurnal Trading XAUUSD</title>
+<style>
+:root{
+  --bg1:#12183a; --bg2:#0a0e20;
+  --card:#151b3b; --card-line:#262e5c; --chip:#171d42;
+  --text:#f1f4ff; --mute:#8f98c4;
+  --g1:#66c796; --g2:#4a9fd6;
+  --green:#6fd39c; --pink:#e0589a; --gold:#ecb94a; --blue:#5b8def;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg2)}
+body{margin:0 auto;min-height:100vh;color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 38%) fixed;
+  padding:calc(16px + env(safe-area-inset-top)) 16px calc(120px + env(safe-area-inset-bottom));
+  max-width:560px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
+
+.top{display:flex;align-items:center;gap:14px}
+.logo{width:42px;height:42px;border-radius:10px;flex:none;display:block}
+.top h1{flex:1;margin:0;font-size:19px;font-weight:600}
+.sq{width:44px;height:44px;border-radius:13px;border:1px solid var(--card-line);background:var(--chip);display:grid;place-items:center;font-size:18px;letter-spacing:1px}
+.sq:active{background:#222a5a}
+
+.warn{display:none;margin-top:12px;padding:10px 12px;border:1px solid #6b5a1e;border-radius:12px;background:#2a2410;font-size:13px;line-height:1.4}
+
+.hero{margin-top:16px;padding:20px;border-radius:26px;color:#fff;
+  background:linear-gradient(135deg,#64c796 0%,#58aab5 50%,#4f9fd6 100%);
+  box-shadow:0 14px 40px rgba(74,159,214,.22)}
+.hero .lbl{font-size:15px;opacity:.9}
+.hero .big{font-size:34px;font-weight:700;letter-spacing:-.5px;margin:14px 0 2px;min-height:42px}
+.hero .sub{font-size:13px;opacity:.85;min-height:18px}
+.mini{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:10px;margin-top:18px}
+.mini div{background:rgba(255,255,255,.2);border-radius:18px;padding:12px}
+.mini span{display:block;font-size:13px;opacity:.9}
+.mini b{display:block;font-size:17px;margin-top:6px;font-weight:600}
+
+.nav{display:flex;align-items:center;justify-content:space-between;margin:26px 0 16px}
+.nav h2{margin:0;font-size:17px;font-weight:600}
+.nav .sq{width:62px;height:60px;font-size:22px}
+
+.card{background:var(--card);border:1px solid var(--card-line);border-radius:22px;padding:18px}
+.card h3{margin:0 0 16px;font-size:18px;font-weight:600;display:flex;align-items:center;gap:8px}
+.comp{display:flex;align-items:center;gap:24px}
+.donut{position:relative;width:132px;height:132px;flex:none}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut .mid b{font-size:22px;font-weight:600}
+.donut .mid small{font-size:12px;color:var(--mute)}
+.legend{flex:1;display:grid;gap:12px}
+.legend div{display:flex;align-items:center;gap:10px;font-size:16px}
+.legend i{width:13px;height:13px;border-radius:50%;flex:none}
+.legend em{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums}
+
+.list{margin-top:16px;padding:6px 0;border-radius:22px;background:var(--card);border:1px solid var(--card-line);min-height:54px}
+.empty{padding:16px 18px;color:var(--mute);font-size:14px;line-height:1.45}
+.item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 16px;border-top:1px solid var(--card-line)}
+.item:first-child{border-top:0}
+.item:active{background:#1b2350}
+.dd{width:44px;text-align:center;flex:none;line-height:1.15}
+.dd b{font-size:20px;display:block}
+.dd small{font-size:11px;color:var(--mute)}
+.mid2{flex:1;min-width:0}
+.mid2 .pl{font-size:14px;display:flex;gap:10px;flex-wrap:wrap}
+.pl .p{color:var(--green)} .pl .l{color:var(--pink)}
+.mid2 .net{font-size:12px;color:var(--mute);margin-top:3px}
+.rt{text-align:right;flex:none}
+.rt b{font-size:15px;display:block;font-variant-numeric:tabular-nums}
+.rt b.neg{color:var(--pink)}
+.badge{display:inline-block;margin-top:4px;font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(236,185,74,.16);color:var(--gold)}
+
+.fab{position:fixed;right:max(16px,calc(50% - 280px + 16px));bottom:calc(24px + env(safe-area-inset-bottom));
+  width:90px;height:90px;border-radius:26px;background:linear-gradient(135deg,var(--g1),var(--g2));
+  color:#0b1026;font-size:30px;font-weight:300;display:grid;place-items:center;
+  box-shadow:0 12px 30px rgba(74,159,214,.35)}
+.fab:active{transform:scale(.97)}
+
+.sheet{position:fixed;inset:0;background:rgba(3,5,15,.7);display:none;align-items:flex-end;z-index:20}
+.sheet.open{display:flex}
+.panel{width:100%;max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--card-line);
+  border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.panel h4{margin:0 0 6px;font-size:18px}
+.panel label{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px}
+.panel input[type=text],.panel input[type=date]{width:100%;padding:13px;font-size:16px;border-radius:14px;
+  border:1px solid var(--card-line);background:#0e1330;color:var(--text);font-family:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.btn{padding:13px;border-radius:14px;border:1px solid var(--card-line);background:var(--chip);font-size:15px}
+.btn.main{grid-column:1/-1;border:0;color:#0b1026;font-weight:700;background:linear-gradient(135deg,var(--g1),var(--g2))}
+.btn.del{color:var(--pink)}
+.btn.del.armed{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:700}
+.btn.hide{display:none}
+.msg{font-size:13px;margin-top:10px;min-height:16px;color:#ff9db8;line-height:1.4}
+.msg.ok{color:var(--green)}
+.hint{font-size:12px;color:var(--mute);line-height:1.5;margin-top:12px}
+.prev{margin-top:12px;font-size:14px;color:var(--mute)}
+.prev b{color:var(--text)}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <img class="logo" src="logo.png" alt="Logo Jurnal XAUUSD">
+  <h1>Jurnal Trading XAUUSD</h1>
+  <button class="sq" id="menu" aria-label="Menu">···</button>
+</div>
+
+<div class="warn" id="warn">Penyimpanan browser tidak tersedia, jadi data tidak akan tersimpan setelah halaman ditutup. Buka lewat Chrome atau Safari dan simpan cadangan secara berkala.</div>
+
+<section class="hero" aria-live="polite">
+  <div class="lbl" id="heroLbl">Hasil bersih</div>
+  <div class="big" id="heroBig">—</div>
+  <div class="sub" id="heroSub"></div>
+  <div class="mini">
+    <div><span>Profit</span><b id="sP">0</b></div>
+    <div><span>Lose</span><b id="sL">0</b></div>
+    <div><span>Target tercapai</span><b id="sT">0/0</b></div>
+  </div>
+</section>
+
+<div class="nav">
+  <button class="sq" id="prev" aria-label="Bulan sebelumnya">‹</button>
+  <h2 id="monthTitle"></h2>
+  <button class="sq" id="next" aria-label="Bulan berikutnya">›</button>
+</div>
+
+<section class="card">
+  <h3><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#ecb94a"/><circle cx="13" cy="13" r="8.5" fill="none" stroke="#a97c13" stroke-width="1.4"/><path d="M7 11h12M7 15h12M10 8v10M16 8v10" stroke="#a97c13" stroke-width="1" fill="none"/></svg>Komposisi hasil</h3>
+  <div class="comp">
+    <div class="donut">
+      <svg viewBox="0 0 100 100" id="ring" aria-hidden="true"></svg>
+      <div class="mid"><b id="dCount">0</b><small>hasil</small></div>
+    </div>
+    <div class="legend">
+      <div><i style="background:var(--green)"></i>Profit<em id="lgP">0%</em></div>
+      <div><i style="background:var(--pink)"></i>Lose<em id="lgL">0%</em></div>
+      <div><i style="background:var(--gold)"></i>Target<em id="lgT">0%</em></div>
+      <div><i style="background:var(--blue)"></i>Hari terisi<em id="lgD">0</em></div>
+    </div>
+  </div>
+</section>
+
+<section class="list" id="list"></section>
+
+<button class="fab" id="add" aria-label="Tambah catatan">+</button>
+
+<!-- Tambah / ubah catatan -->
+<div class="sheet" id="entrySheet">
+  <div class="panel" role="dialog" aria-label="Catatan harian">
+    <h4 id="entryTitle">Tambah catatan</h4>
+    <label for="eDate">Tanggal</label>
+    <input type="date" id="eDate">
+    <div class="two">
+      <div><label for="eP">Profit (USC)</label><input type="text" id="eP" inputmode="decimal" placeholder="0"></div>
+      <div><label for="eL">Lose (USC)</label><input type="text" id="eL" inputmode="decimal" placeholder="0"></div>
+    </div>
+    <div class="prev" id="ePrev"></div>
+    <div class="msg" id="eErr"></div>
+    <div class="btns">
+      <button class="btn main" id="eSave">Simpan</button>
+      <button class="btn del hide" id="eDel">Hapus</button>
+      <button class="btn" id="eCancel">Batal</button>
+    </div>
+  </div>
+</div>
+
+<!-- Menu -->
+<div class="sheet" id="menuSheet">
+  <div class="panel" role="dialog" aria-label="Pengaturan">
+    <h4>Pengaturan</h4>
+    <div class="two">
+      <div><label for="kurs">Kurs (Rp per 1 USC)</label><input type="text" id="kurs" inputmode="decimal"></div>
+      <div><label for="target">Target harian (USC)</label><input type="text" id="target" inputmode="decimal"></div>
+    </div>
+    <div class="btns">
+      <button class="btn" id="csv">Ekspor CSV</button>
+      <button class="btn" id="backup">Simpan cadangan</button>
+      <button class="btn" id="restore">Pulihkan cadangan</button>
+      <button class="btn hide" id="install">Pasang aplikasi</button>
+      <button class="btn main" id="mClose">Selesai</button>
+    </div>
+    <div class="msg" id="mMsg"></div>
+    <div class="hint">Kurs berlaku untuk semua hari. Data tersimpan di browser hp ini; simpan cadangan secara berkala supaya aman jika data browser terhapus.</div>
+    <input type="file" id="file" accept="application/json,.json" hidden>
+  </div>
+</div>
+
+<script>
+(function(){
+  var KEY="jurnal-xauusd-v1";
+  var DAYS=["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+  var MONTHS=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+  var state={kurs:182.3,target:280,days:{}};
+  var $=function(id){return document.getElementById(id)};
+  var now=new Date(), cy=now.getFullYear(), cm=now.getMonth();
+  var armTimer=null, installEvt=null;
+
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(raw){var s=JSON.parse(raw); if(s&&s.days){state=s;}}
+  }catch(e){$("warn").style.display="block";}
+
+  function save(){
+    try{localStorage.setItem(KEY,JSON.stringify(state));}
+    catch(e){$("warn").style.display="block";}
+  }
+  function num(v){
+    if(v==null||String(v).trim()==="") return null;
+    var n=parseFloat(String(v).replace(/\s/g,"").replace(",","."));
+    return isNaN(n)?null:Math.abs(n);
+  }
+  var f2=function(n){return n.toLocaleString("id-ID",{minimumFractionDigits:2,maximumFractionDigits:2})};
+  var f0=function(n){return Math.round(n).toLocaleString("id-ID")};
+  var rp=function(n){return (n<0?"−":"")+"Rp "+f0(Math.abs(n))};
+  var pad=function(n){return String(n).padStart(2,"0")};
+  var key=function(y,m,d){return y+"-"+pad(m+1)+"-"+pad(d)};
+  var net=function(e){return (e.p||0)-(e.l||0)};
+
+  function monthKeys(){
+    var pre=cy+"-"+pad(cm+1)+"-";
+    return Object.keys(state.days).filter(function(k){return k.indexOf(pre)===0}).sort();
+  }
+
+  function ring(segs){
+    var r=40,h='<circle cx="50" cy="50" r="'+r+'" fill="none" stroke="#2a3066" stroke-width="14" pathLength="100"/>';
+    var off=0;
+    segs.forEach(function(s){
+      if(s.v<=0) return;
+      h+='<circle cx="50" cy="50" r="'+r+'" fill="none" stroke="'+s.c+'" stroke-width="14" pathLength="100" stroke-dasharray="'+s.v+' '+(100-s.v)+'" stroke-dashoffset="'+(-off)+'"/>';
+      off+=s.v;
+    });
+    $("ring").innerHTML=h;
+  }
+
+  function render(){
+    $("monthTitle").textContent=MONTHS[cm]+" "+cy;
+    $("heroLbl").textContent="Hasil bersih "+MONTHS[cm];
+    var keys=monthKeys(), P=0,L=0,pos=0,negd=0,hit=0;
+    keys.forEach(function(k){
+      var e=state.days[k], n=net(e);
+      P+=e.p||0; L+=e.l||0;
+      if(n>0) pos++; if(n<0) negd++; if(n>=state.target) hit++;
+    });
+    var N=P-L, c=keys.length;
+    if(c){
+      $("heroBig").textContent=rp(N*state.kurs);
+      $("heroSub").textContent=(N<0?"−":"")+f2(Math.abs(N))+" USC";
+    }else{ $("heroBig").textContent="—"; $("heroSub").textContent=""; }
+    $("sP").textContent=f2(P); $("sL").textContent=f2(L);
+    $("sT").textContent=hit+"/"+c;
+
+    var pct=function(n){return c?Math.round(n/c*100):0};
+    $("lgP").textContent=pct(pos)+"%"; $("lgL").textContent=pct(negd)+"%";
+    $("lgT").textContent=pct(hit)+"%"; $("lgD").textContent=c;
+    $("dCount").textContent=c;
+    var sh=function(n){return c?n/c*100:0};
+    ring([{v:sh(hit),c:"#ecb94a"},{v:sh(pos-hit>0?pos-hit:0),c:"#6fd39c"},{v:sh(negd),c:"#e0589a"}]);
+
+    var h="";
+    if(!c){
+      h='<div class="empty">Belum ada catatan bulan ini. Ketuk + untuk menambah profit atau lose hari ini.</div>';
+    }else{
+      keys.slice().reverse().forEach(function(k){
+        var e=state.days[k], n=net(e), d=parseInt(k.slice(8),10), wd=new Date(cy,cm,d).getDay();
+        h+='<button class="item" data-k="'+k+'">'+
+          '<div class="dd"><b>'+pad(d)+'</b><small>'+DAYS[wd]+'</small></div>'+
+          '<div class="mid2"><div class="pl">'+
+            (e.p!=null?'<span class="p">+'+f2(e.p)+'</span>':'')+
+            (e.l!=null?'<span class="l">−'+f2(e.l)+'</span>':'')+
+          '</div><div class="net">Net '+(n<0?"−":"")+f2(Math.abs(n))+' USC</div></div>'+
+          '<div class="rt"><b'+(n<0?' class="neg"':'')+'>'+rp(n*state.kurs)+'</b>'+
+          (n>=state.target?'<span class="badge">Target ✓</span>':'')+'</div></button>';
+      });
+    }
+    $("list").innerHTML=h;
+  }
+
+  function shift(d){
+    cm+=d; if(cm<0){cm=11;cy--;} if(cm>11){cm=0;cy++;}
+    render();
+  }
+  $("prev").onclick=function(){shift(-1)};
+  $("next").onclick=function(){shift(1)};
+
+  /* ---- catatan ---- */
+  function disarm(){
+    clearTimeout(armTimer);
+    var b=$("eDel"); b.classList.remove("armed"); b.textContent="Hapus";
+  }
+  function closeEntry(){ disarm(); $("entrySheet").classList.remove("open"); }
+
+  function fillEntry(k){
+    var e=state.days[k];
+    $("eP").value=e&&e.p!=null?String(e.p).replace(".",","):"";
+    $("eL").value=e&&e.l!=null?String(e.l).replace(".",","):"";
+    $("eDel").classList.toggle("hide",!e);
+    $("entryTitle").textContent=e?"Ubah catatan":"Tambah catatan";
+    $("eErr").textContent=""; disarm(); preview();
+  }
+  function preview(){
+    var p=num($("eP").value),l=num($("eL").value);
+    if(p==null&&l==null){$("ePrev").innerHTML="";return;}
+    var n=(p||0)-(l||0);
+    $("ePrev").innerHTML="Net <b>"+(n<0?"−":"")+f2(Math.abs(n))+" USC</b> · <b>"+rp(n*state.kurs)+"</b>"+(n>=state.target?" · target tercapai":"");
+  }
+  function openEntry(k){
+    if(!k){
+      var inMonth=(cy===now.getFullYear()&&cm===now.getMonth());
+      k=inMonth?key(now.getFullYear(),now.getMonth(),now.getDate()):key(cy,cm,1);
+    }
+    $("eDate").value=k; fillEntry(k);
+    $("entrySheet").classList.add("open");
+  }
+  $("add").onclick=function(){openEntry()};
+  $("list").addEventListener("click",function(e){
+    var b=e.target.closest(".item"); if(b) openEntry(b.getAttribute("data-k"));
+  });
+  $("eDate").onchange=function(){ if(this.value) fillEntry(this.value); };
+  $("eP").oninput=preview; $("eL").oninput=preview;
+  $("eCancel").onclick=closeEntry;
+  $("eSave").onclick=function(){
+    var k=$("eDate").value, p=num($("eP").value), l=num($("eL").value);
+    if(!k){$("eErr").textContent="Pilih tanggal dulu.";return;}
+    if(p==null&&l==null){$("eErr").textContent="Isi profit atau lose, minimal salah satu.";return;}
+    var e={}; if(p!=null) e.p=p; if(l!=null) e.l=l;
+    state.days[k]=e; save();
+    cy=parseInt(k.slice(0,4),10); cm=parseInt(k.slice(5,7),10)-1;
+    closeEntry(); render();
+  };
+  /* Hapus: ketuk dua kali (tanpa dialog browser, yang kadang diblokir) */
+  $("eDel").onclick=function(){
+    var b=$("eDel"), k=$("eDate").value;
+    if(!state.days[k]) return;
+    if(!b.classList.contains("armed")){
+      b.classList.add("armed"); b.textContent="Ketuk lagi untuk menghapus";
+      clearTimeout(armTimer); armTimer=setTimeout(disarm,4000);
+      return;
+    }
+    delete state.days[k]; save(); closeEntry(); render();
+  };
+
+  /* ---- menu ---- */
+  function mmsg(t,ok){var m=$("mMsg");m.textContent=t;m.className="msg"+(ok?" ok":"");}
+  $("menu").onclick=function(){
+    $("kurs").value=String(state.kurs).replace(".",",");
+    $("target").value=String(state.target).replace(".",",");
+    mmsg(""); $("menuSheet").classList.add("open");
+  };
+  $("mClose").onclick=function(){
+    var k=num($("kurs").value), t=num($("target").value);
+    if(k!=null&&k>0) state.kurs=k;
+    if(t!=null) state.target=t;
+    save(); $("menuSheet").classList.remove("open"); render();
+  };
+  function download(name,text,type){
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([text],{type:type}));
+    a.download=name; document.body.appendChild(a); a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+  }
+  $("csv").onclick=function(){
+    var out="tanggal,profit_usc,lose_usc,net_usc,hasil_rp\n";
+    monthKeys().forEach(function(k){
+      var e=state.days[k];
+      out+=k+","+(e.p==null?"":e.p)+","+(e.l==null?"":e.l)+","+net(e)+","+Math.round(net(e)*state.kurs)+"\n";
+    });
+    download("jurnal-xauusd-"+cy+"-"+pad(cm+1)+".csv",out,"text/csv");
+    mmsg("File CSV bulan "+MONTHS[cm]+" diunduh.",true);
+  };
+  $("backup").onclick=function(){
+    download("cadangan-jurnal-xauusd.json",JSON.stringify(state),"application/json");
+    mmsg("File cadangan diunduh.",true);
+  };
+  $("restore").onclick=function(){$("file").click()};
+  $("file").onchange=function(){
+    var f=this.files[0]; if(!f) return;
+    var r=new FileReader();
+    r.onload=function(){
+      try{
+        var s=JSON.parse(r.result);
+        if(!s||typeof s.days!=="object") throw 0;
+        state={kurs:s.kurs||182.3,target:s.target||280,days:s.days};
+        save(); render(); mmsg("Cadangan dipulihkan. Semua data diganti dengan isi file.",true);
+      }catch(e){mmsg("File cadangan tidak valid. Pilih file .json yang dibuat oleh aplikasi ini.",false);}
+    };
+    r.readAsText(f); this.value="";
+  };
+  ["entrySheet","menuSheet"].forEach(function(id){
+    $(id).addEventListener("click",function(e){
+      if(e.target===this){ if(id==="entrySheet") closeEntry(); else this.classList.remove("open"); }
+    });
+  });
+
+  /* ---- pasang sebagai aplikasi ---- */
+  window.addEventListener("beforeinstallprompt",function(e){
+    e.preventDefault(); installEvt=e; $("install").classList.remove("hide");
+  });
+  $("install").onclick=function(){
+    if(!installEvt) return;
+    installEvt.prompt(); installEvt=null; $("install").classList.add("hide");
+  };
+  window.addEventListener("appinstalled",function(){$("install").classList.add("hide")});
+
+  if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")){
+    window.addEventListener("load",function(){
+      navigator.serviceWorker.register("sw.js").catch(function(){});
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
